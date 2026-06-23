@@ -1,0 +1,532 @@
+<!doctype html>
+<!--
+  Wet 2 Dry — basement waterproofing & plumbing specialists.
+  Identity: clean, trustworthy, reassuring. Deep navy + fresh water-blue/teal,
+  soft white panels, a subtle "water-line" device that drops from wet to dry.
+  Built mobile-first, single self-contained file, no external JS.
+  PLACEHOLDER contact details — edit phone/address/hours before going live.
+  DEMO built for Local Agency.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b2a4a">
+<title>Wet 2 Dry — Basement Waterproofing &amp; Plumbing</title>
+<meta name="description" content="Wet 2 Dry keeps basements dry for good. Waterproofing, sump pumps, drain & sewer repair, leak detection and foundation crack sealing. Free inspections, fast emergency response, fully guaranteed.">
+<meta property="og:title" content="Wet 2 Dry — Basement Waterproofing & Plumbing">
+<meta property="og:description" content="From flooded to bone-dry. Waterproofing, sump pumps, drains and leak repair — guaranteed. Free inspection, 24/7 emergency response.">
+<meta property="og:type" content="business.business">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f5f9fc; --ink:#0b2034; --body:#42566b; --muted:#7e90a3;
+    --navy:#0b2a4a; --navy2:#103a63; --blue:#1f8fdc; --teal:#1bc0bf; --aqua:#e3f3fb;
+    --line:#dde8f0; --line2:#cfdde9; --card:#ffffff;
+    --shadow-sm:0 1px 2px rgba(11,42,74,.05), 0 12px 28px rgba(11,42,74,.07);
+    --shadow-lg:0 6px 16px rgba(11,42,74,.08), 0 30px 70px rgba(11,42,74,.16);
+    --ease:cubic-bezier(.16,1,.3,1);
+    --grad:linear-gradient(120deg,var(--blue),var(--teal));
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--body);
+    font:400 16.5px/1.62 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;overflow-x:hidden}
+  h1,h2,h3,h4{margin:0;font-family:"Sora",system-ui,sans-serif;color:var(--ink);font-weight:700;
+    line-height:1.07;letter-spacing:-.018em;text-wrap:balance}
+  p{margin:0;text-wrap:pretty}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block;max-width:100%}
+  .wrap{width:min(1180px,92vw);margin-inline:auto}
+  .eyebrow{font-weight:700;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;cursor:pointer;font-weight:700;
+    font-size:15.5px;padding:.92em 1.6em;border-radius:11px;border:2px solid transparent;
+    transition:transform .22s var(--ease),background-color .22s,box-shadow .22s,border-color .22s,color .22s}
+  .btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 20px rgba(31,143,220,.28)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(31,143,220,.4)}
+  .btn-ghost{border-color:var(--line2);color:var(--ink);background:#fff}
+  .btn-ghost:hover{transform:translateY(-2px);border-color:var(--blue);color:var(--blue)}
+  .btn-white{background:#fff;color:var(--navy)}
+  .btn-white:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn-outline-l{border-color:rgba(255,255,255,.3);color:#fff;background:transparent}
+  .btn-outline-l:hover{transform:translateY(-2px);border-color:#fff;background:rgba(255,255,255,.08)}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:90;background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+  header.nav.stuck{border-color:var(--line);box-shadow:0 4px 22px rgba(11,42,74,.06)}
+  .navin{display:flex;align-items:center;gap:1.2rem;padding:.75rem 0}
+  .brand{display:flex;align-items:center;gap:.6rem;line-height:1}
+  .brand .mark{width:42px;height:42px;border-radius:11px;flex:none;display:grid;place-items:center;
+    background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(31,143,220,.3)}
+  .brand b{font-family:"Sora";font-size:21px;font-weight:800;color:var(--ink);letter-spacing:-.02em;display:block}
+  .brand small{display:block;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+  .navlinks{display:flex;gap:1.7rem;margin-left:auto;font-weight:600;font-size:15px}
+  .navlinks a{color:var(--body);transition:color .2s}
+  .navlinks a:hover{color:var(--ink)}
+  .navcta{display:flex;align-items:center;gap:1rem;margin-left:1.2rem}
+  .navphone{display:flex;align-items:center;gap:.45rem;font-weight:700;color:var(--ink);white-space:nowrap}
+  .navphone svg{color:var(--blue)}
+  .burger{display:none;margin-left:auto;width:46px;height:46px;border-radius:11px;border:1px solid var(--line2);
+    background:#fff;color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;color:#eaf4fb;
+    background:radial-gradient(120% 90% at 90% -10%,rgba(27,192,191,.22),transparent 55%),
+               radial-gradient(80% 70% at -10% 110%,rgba(31,143,220,.3),transparent 60%),
+               linear-gradient(180deg,var(--navy),var(--navy2))}
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(circle at 20% 30%,rgba(255,255,255,.08) 0 1px,transparent 2px),
+                     radial-gradient(circle at 70% 60%,rgba(255,255,255,.06) 0 1px,transparent 2px),
+                     radial-gradient(circle at 45% 80%,rgba(255,255,255,.05) 0 1px,transparent 2px);
+    background-size:180px 180px,140px 140px,200px 200px}
+  .heroin{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(2rem,5vw,4rem);
+    align-items:center;padding:clamp(3rem,7vw,6rem) 0 clamp(3.5rem,7vw,6.5rem)}
+  .badge{display:inline-flex;align-items:center;gap:.55rem;font-size:12.5px;font-weight:600;color:#dff0fa;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:.45em .95em}
+  .badge .pulse{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(27,192,191,.5);animation:pulse 2.2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(27,192,191,0)}100%{box-shadow:0 0 0 0 rgba(27,192,191,0)}}
+  .hero h1{font-size:clamp(2.8rem,7vw,5rem);color:#fff;margin:1.1rem 0 0}
+  .hero h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .lede{font-size:clamp(16px,1.9vw,19px);color:#bcd2e6;max-width:46ch;margin-top:1.3rem}
+  .heroactions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+  .trustrow{display:flex;flex-wrap:wrap;gap:1.2rem 2rem;margin-top:2.3rem;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.12)}
+  .trust{display:flex;align-items:center;gap:.6rem;font-size:13.5px;color:#cfe1f0;font-weight:600}
+  .trust svg{color:var(--teal);flex:none}
+
+  /* hero water-card (pure CSS) */
+  .herofig{position:relative}
+  .watercard{position:relative;background:#fff;border-radius:18px;box-shadow:var(--shadow-lg);overflow:hidden}
+  .watercard .top{padding:1.5rem 1.5rem 1.2rem}
+  .watercard .top .eyebrow{color:var(--blue)}
+  .watercard h3{color:var(--ink);font-size:21px;margin:.5rem 0 .2rem}
+  .watercard .top p{font-size:13.5px;color:var(--muted)}
+  .basement{position:relative;height:190px;margin:.4rem 1.2rem 0;border-radius:12px;overflow:hidden;
+    background:linear-gradient(180deg,#eaf2f8,#dfeaf3);border:1px solid var(--line)}
+  .basement .floor{position:absolute;left:0;right:0;bottom:0;height:34px;background:repeating-linear-gradient(90deg,#d6e2ec 0 38px,#cddbe7 38px 40px)}
+  .basement .water{position:absolute;left:0;right:0;bottom:34px;height:64px;
+    background:linear-gradient(180deg,rgba(31,143,220,.55),rgba(27,192,191,.45));
+    box-shadow:0 -2px 0 rgba(255,255,255,.4) inset;animation:drain 5s var(--ease) infinite}
+  @keyframes drain{0%,18%{height:64px}55%,82%{height:6px}100%{height:64px}}
+  .basement .pump{position:absolute;right:18px;bottom:34px;width:30px;height:74px;border-radius:6px 6px 0 0;
+    background:linear-gradient(180deg,#3a4a5c,#243140)}
+  .basement .pump::before{content:"";position:absolute;top:-30px;left:11px;width:8px;height:34px;background:#3a4a5c;border-radius:4px}
+  .basement .crack{position:absolute;left:30px;bottom:34px;width:3px;height:80px;background:linear-gradient(180deg,transparent,rgba(11,42,74,.35));transform:rotate(8deg)}
+  .watercard .foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 1.5rem 1.5rem;margin-top:1rem}
+  .watercard .foot .m{display:flex;align-items:center;gap:.6rem;font-weight:700;color:var(--ink);font-size:14.5px}
+  .watercard .foot .m .ok{width:24px;height:24px;border-radius:50%;background:rgba(27,192,191,.16);color:#0e9e9d;display:grid;place-items:center}
+  .guarantee{position:absolute;right:-14px;top:18px;width:96px;height:96px;border-radius:50%;background:var(--navy);
+    color:#fff;display:grid;place-items:center;text-align:center;box-shadow:var(--shadow-lg);border:3px solid var(--teal);transform:rotate(8deg)}
+  .guarantee b{font-family:"Sora";font-size:26px;line-height:1;display:block}
+  .guarantee small{font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:#bcd9eb;margin-top:3px;display:block}
+
+  /* wave divider */
+  .wave{display:block;width:100%;height:auto;color:var(--bg)}
+
+  /* sections */
+  section{padding:clamp(3.2rem,7vw,6.5rem) 0}
+  .sechead{max-width:58ch}
+  .sechead.center{margin-inline:auto;text-align:center}
+  .sechead h2{font-size:clamp(2.1rem,4.8vw,3.4rem);margin-top:.55rem}
+  .sechead p{margin-top:1rem;color:var(--body);font-size:17.5px}
+
+  /* problem strip */
+  .signs{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .signs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:2.4rem}
+  .sign{display:flex;gap:.8rem;align-items:flex-start;padding:1.2rem;border:1px solid var(--line);border-radius:12px;background:var(--aqua)}
+  .sign svg{color:var(--blue);flex:none;margin-top:2px}
+  .sign b{display:block;color:var(--ink);font-family:"Sora";font-weight:600;font-size:15.5px;margin-bottom:.2rem}
+  .sign p{font-size:13.5px}
+
+  /* services */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:2.6rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.7rem;
+    transition:transform .25s var(--ease),box-shadow .25s,border-color .25s}
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:transparent}
+  .card .ic{width:50px;height:50px;border-radius:13px;background:var(--aqua);color:var(--blue);display:grid;place-items:center;margin-bottom:1.1rem}
+  .card h3{font-size:20px;margin-bottom:.5rem}
+  .card p{font-size:14.5px;line-height:1.55}
+  .card ul{margin:1rem 0 0;padding:0;list-style:none;display:grid;gap:.45rem}
+  .card li{display:flex;gap:.55rem;align-items:center;font-size:13.5px;color:var(--body)}
+  .card li svg{color:var(--teal);flex:none}
+
+  /* process */
+  .process{background:linear-gradient(180deg,#fff,var(--aqua));border-top:1px solid var(--line)}
+  .steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:2.6rem;position:relative}
+  .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.5rem;position:relative}
+  .step .num{width:40px;height:40px;border-radius:50%;background:var(--grad);color:#fff;font-family:"Sora";font-weight:700;
+    display:grid;place-items:center;font-size:17px;margin-bottom:.9rem}
+  .step h4{font-size:18px;margin-bottom:.4rem}
+  .step p{font-size:14px}
+
+  /* why band */
+  .why{background:var(--navy);color:#dceafa}
+  .why h2{color:#fff}
+  .why .eyebrow{color:var(--teal)}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:2.6rem}
+  .stat{padding:1.4rem 0;border-top:2px solid rgba(255,255,255,.14)}
+  .stat .n{font-family:"Sora";font-size:clamp(2.2rem,4vw,3rem);font-weight:800;color:#fff;line-height:1}
+  .stat .n .u{color:var(--teal)}
+  .stat .l{margin-top:.5rem;font-size:14px;color:#a9c4dd}
+
+  /* reviews */
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:2.6rem}
+  .quote{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.7rem;box-shadow:var(--shadow-sm)}
+  .quote .stars{color:#f4a423;letter-spacing:2px;font-size:14px}
+  .quote p{margin:.9rem 0 1.2rem;color:var(--ink);font-size:15.5px;line-height:1.55}
+  .quote .who{display:flex;align-items:center;gap:.7rem;font-size:13px;color:var(--muted);font-weight:600}
+  .quote .av{width:34px;height:34px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+
+  /* cta */
+  .cta{position:relative;overflow:hidden;color:#fff;text-align:center;
+    background:radial-gradient(80% 130% at 100% 0%,rgba(27,192,191,.3),transparent 55%),linear-gradient(120deg,var(--navy),var(--blue))}
+  .cta-in{max-width:680px;margin-inline:auto;position:relative}
+  .cta h2{color:#fff;font-size:clamp(2.2rem,5.6vw,3.6rem)}
+  .cta p{margin:1.1rem auto 0;color:#dbeefa;font-size:18px;max-width:46ch}
+  .cta .heroactions{justify-content:center}
+
+  /* footer */
+  .foot{background:#081f37;color:#a9c4dd}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2rem;padding:clamp(2.6rem,5vw,3.8rem) 0 2rem}
+  .foot .brand b{color:#fff}
+  .foot .tag{margin-top:1rem;font-size:14.5px;max-width:34ch}
+  .foot h4{color:#fff;font-size:14px;letter-spacing:.08em;margin-bottom:1rem}
+  .foot address{font-style:normal;font-size:14.5px;line-height:1.7}
+  .foot a:hover{color:var(--teal)}
+  .foot-hours div{font-size:14px;padding:.2rem 0}
+  .foot-bottom{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;align-items:center;
+    border-top:1px solid rgba(255,255,255,.1);padding:1.4rem 0;font-size:12.5px;color:#7e98b3}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:920px){
+    .heroin{grid-template-columns:1fr;gap:2.6rem}
+    .svc-grid,.rev-grid{grid-template-columns:1fr 1fr}
+    .signs-grid,.steps-grid,.why-grid{grid-template-columns:1fr 1fr}
+    .navlinks,.navphone{display:none}
+    .burger{display:flex}
+  }
+  @media (max-width:600px){
+    .svc-grid,.rev-grid,.signs-grid,.steps-grid,.foot-grid{grid-template-columns:1fr}
+    .why-grid{grid-template-columns:1fr 1fr}
+    .btn{width:100%}.heroactions .btn{flex:1}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+
+  /* drawer */
+  .drawer{position:fixed;inset:0;z-index:200;background:rgba(8,31,55,.5);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s}
+  .drawer.open{opacity:1;pointer-events:auto}
+  .drawer .sheet{position:absolute;top:0;right:0;height:100%;width:min(320px,84vw);background:#fff;
+    padding:1.4rem 1.3rem;transform:translateX(100%);transition:transform .3s var(--ease);display:flex;flex-direction:column;gap:.2rem}
+  .drawer.open .sheet{transform:none}
+  .drawer .sheet a{padding:.95rem .4rem;font-family:"Sora";font-weight:600;font-size:18px;color:var(--ink);border-bottom:1px solid var(--line)}
+  .drawer .sheet .btn{margin-top:1.1rem}
+  .drawer .x{align-self:flex-end;width:44px;height:44px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);cursor:pointer;margin-bottom:.5rem}
+</style>
+</head>
+<body id="top">
+
+<header class="nav" id="nav">
+  <div class="wrap navin">
+    <a class="brand" href="#top" aria-label="Wet 2 Dry home">
+      <span class="mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3s6 6.5 6 11a6 6 0 11-12 0c0-4.5 6-11 6-11z" fill="currentColor"/></svg>
+      </span>
+      <span><b>Wet&nbsp;2&nbsp;Dry</b><small>Waterproofing &amp; Plumbing</small></span>
+    </a>
+    <nav class="navlinks" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#process">Our process</a>
+      <a href="#why">Why us</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <div class="navcta">
+      <a class="navphone" href="tel:+13135550199">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.24 11.4 11.4 0 003.6.58 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.58 3.6 1 1 0 01-.24 1l-2.24 2.2z" fill="currentColor"/></svg>
+        (313) 555-0199
+      </a>
+      <a class="btn btn-primary" href="#contact">Free inspection</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <div class="sheet">
+    <button class="x" id="drawerClose" aria-label="Close menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="margin:auto"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a href="#services">Services</a>
+    <a href="#process">Our process</a>
+    <a href="#why">Why us</a>
+    <a href="#reviews">Reviews</a>
+    <a class="btn btn-primary" href="#contact">Free inspection</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap heroin">
+    <div>
+      <span class="badge"><span class="pulse" aria-hidden="true"></span>24/7 emergency response</span>
+      <h1>From flooded<br>to <span class="hl">bone dry.</span></h1>
+      <p class="lede">Basement waterproofing and plumbing done right. We find where the water gets in, stop it for good, and back every job with a written guarantee.</p>
+      <div class="heroactions">
+        <a class="btn btn-white" href="#contact">Book free inspection</a>
+        <a class="btn btn-outline-l" href="#services">Our services</a>
+      </div>
+      <div class="trustrow">
+        <div class="trust"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Licensed &amp; insured</div>
+        <div class="trust"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Written guarantee</div>
+        <div class="trust"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same-day quotes</div>
+      </div>
+    </div>
+    <div class="herofig reveal">
+      <div class="watercard">
+        <div class="top">
+          <span class="eyebrow">Before &amp; after</span>
+          <h3>Watch it drain</h3>
+          <p>Sump pump + interior drain system in action.</p>
+        </div>
+        <div class="basement" aria-hidden="true">
+          <div class="crack"></div>
+          <div class="water"></div>
+          <div class="pump"></div>
+          <div class="floor"></div>
+        </div>
+        <div class="foot">
+          <span class="m"><span class="ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Dry &amp; protected</span>
+          <span style="font-size:13px;color:var(--muted);font-weight:600">Avg. 1–2 days</span>
+        </div>
+      </div>
+      <div class="guarantee" aria-label="25 year guarantee"><span><b>25</b><small>Year guarantee</small></span></div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 30c180 28 360 28 540 14C720 30 900 2 1080 2s360 28 360 28v30H0z"/></svg>
+</section>
+
+<!-- SIGNS -->
+<section class="signs">
+  <div class="wrap">
+    <div class="sechead reveal">
+      <span class="eyebrow">Know the warning signs</span>
+      <h2>Is your basement trying to tell you something?</h2>
+      <p>Catch these early and you'll save thousands in foundation and mold repair down the line.</p>
+    </div>
+    <div class="signs-grid">
+      <div class="sign reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 18h16M6 18l3-9 3 6 2-3 4 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Cracks in the wall</b><p>Hairline or stair-step cracks letting water seep through.</p></div></div>
+      <div class="sign reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3s6 6.5 6 11a6 6 0 11-12 0c0-4.5 6-11 6-11z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><div><b>Damp or musty smell</b><p>That basement odor is moisture — and often hidden mold.</p></div></div>
+      <div class="sign reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M7 15c2-3 8-3 10 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><b>White chalky residue</b><p>Efflorescence on the walls is a tell-tale sign of water.</p></div></div>
+      <div class="sign reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 12h7l2-7 3 14 2-7h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Pooling after rain</b><p>Standing water or wet floors every time it storms.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sechead reveal">
+      <span class="eyebrow">What we do</span>
+      <h2>Complete basement &amp; plumbing solutions</h2>
+      <p>One team for the water coming in and the plumbing that should carry it out. Fixed properly, guaranteed in writing.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="card reveal">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3s6 6.5 6 11a6 6 0 11-12 0c0-4.5 6-11 6-11z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <h3>Basement waterproofing</h3>
+        <p>Interior &amp; exterior systems that seal your foundation and channel water away for good.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Interior drain tile</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Vapor barriers &amp; sealing</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="8" y="8" width="8" height="11" rx="1.5" stroke="currentColor" stroke-width="2"/><path d="M12 8V4M9 4h6M16 12h3v5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Sump pumps &amp; backups</h3>
+        <p>New installs, replacements and battery backup systems so the water never wins — even in a blackout.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Primary &amp; backup pumps</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Wi-Fi water alarms</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 5h6v6H5zM13 13h6M16 10v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 8h3a3 3 0 013 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Drain &amp; sewer repair</h3>
+        <p>Clogged, slow or collapsed lines cleared and repaired — camera inspection included so you see the problem.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Hydro-jetting &amp; snaking</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sewer line replacement</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Leak detection</h3>
+        <p>We pinpoint hidden leaks behind walls and under slabs without tearing your home apart guessing.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Acoustic &amp; camera tools</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Minimal-damage access</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 18h16M6 18l3-9 3 6 2-3 4 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Foundation crack repair</h3>
+        <p>Epoxy and polyurethane injection that seals cracks and stops water without a full excavation.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Injection sealing</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Carbon-fiber reinforcement</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 2a9 9 0 00-9 9c0 3 2 5 4 7l5 4 5-4c2-2 4-4 4-7a9 9 0 00-9-9z" stroke="currentColor" stroke-width="0" fill="none"/><path d="M7 11a5 5 0 0110 0c0 2.5-2 4-5 7-3-3-5-4.5-5-7z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 22v0" stroke="currentColor" stroke-width="2"/></svg></div>
+        <h3>Emergency flood service</h3>
+        <p>Basement under water right now? We answer 24/7 with fast extraction and a plan to keep it dry.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Rapid water extraction</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Insurance paperwork help</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="sechead center reveal">
+      <span class="eyebrow">Simple &amp; transparent</span>
+      <h2>How we get you dry</h2>
+      <p>No jargon, no scare tactics. Just a clear plan and a fair, written price before we start.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step reveal"><div class="num">1</div><h4>Free inspection</h4><p>We find the true source of the water and explain exactly what's happening — in plain English.</p></div>
+      <div class="step reveal"><div class="num">2</div><h4>Written quote</h4><p>A clear, itemized price with no hidden fees. You approve before any work begins.</p></div>
+      <div class="step reveal"><div class="num">3</div><h4>Clean install</h4><p>Our crew works tidy and fast, protecting your home and cleaning up when we're done.</p></div>
+      <div class="step reveal"><div class="num">4</div><h4>Guaranteed dry</h4><p>We test the system, walk you through it, and back it with our written guarantee.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="sechead reveal">
+      <span class="eyebrow">Why Wet 2 Dry</span>
+      <h2>The dry-basement people your neighbors call</h2>
+    </div>
+    <div class="why-grid">
+      <div class="stat reveal"><div class="n">2,400<span class="u">+</span></div><div class="l">Basements kept dry</div></div>
+      <div class="stat reveal"><div class="n">25<span class="u">yr</span></div><div class="l">Written guarantee</div></div>
+      <div class="stat reveal"><div class="n">24/7</div><div class="l">Emergency response</div></div>
+      <div class="stat reveal"><div class="n">4.9<span class="u">★</span></div><div class="l">Average review score</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sechead center reveal">
+      <span class="eyebrow">Real homeowners</span>
+      <h2>Dry basements, happy neighbors</h2>
+    </div>
+    <div class="rev-grid">
+      <div class="quote reveal">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p>"Our basement flooded every spring for years. Wet 2 Dry installed a drain system and backup pump — two storms later, completely dry. Wish we'd called sooner."</p>
+        <div class="who"><span class="av">JM</span>Jennifer M., Royal Oak</div>
+      </div>
+      <div class="quote reveal">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p>"Showed up the same night our sewer backed up. Professional, clean, and the price was exactly what was quoted. These guys are the real deal."</p>
+        <div class="who"><span class="av">AB</span>Andre B., Dearborn</div>
+      </div>
+      <div class="quote reveal">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p>"They found the leak two other plumbers missed and fixed it without ripping up the whole wall. Honest, careful work. Highly recommend."</p>
+        <div class="who"><span class="av">CL</span>Carmen L., Warren</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="wrap cta-in reveal">
+    <span class="eyebrow" style="color:#bdeefc">Free, no-obligation</span>
+    <h2>Get your free basement inspection</h2>
+    <p>Tell us what you're seeing and we'll come take a look — no pressure, no charge. Most quotes are same-day.</p>
+    <div class="heroactions">
+      <a class="btn btn-white" href="tel:+13135550199">Call (313) 555-0199</a>
+      <a class="btn btn-outline-l" href="mailto:hello@wet2dry.example">Email us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span class="brand"><span class="mark" aria-hidden="true" style="width:36px;height:36px;border-radius:10px">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 3s6 6.5 6 11a6 6 0 11-12 0c0-4.5 6-11 6-11z" fill="currentColor"/></svg>
+        </span><b>Wet 2 Dry</b></span>
+        <p class="tag">Basement waterproofing &amp; plumbing for Metro Detroit. From flooded to bone dry — guaranteed.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <address>
+          Serving Metro Detroit<br>&amp; surrounding suburbs<br><br>
+          <a href="tel:+13135550199">(313) 555-0199</a><br>
+          <a href="mailto:hello@wet2dry.example">hello@wet2dry.example</a>
+        </address>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <div class="foot-hours">
+          <div>Mon–Fri · 7am–7pm</div>
+          <div>Saturday · 8am–4pm</div>
+          <div>Sunday · By appointment</div>
+          <div>Emergencies · 24/7</div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Wet 2 Dry. Licensed &amp; insured. All rights reserved.</p>
+      <p>Site by <a href="#top">Local Agency</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    'use strict';
+    var nav=document.getElementById('nav');
+    window.addEventListener('scroll',function(){nav.classList.toggle('stuck',window.scrollY>8);},{passive:true});
+    var burger=document.getElementById('burger'),drawer=document.getElementById('drawer'),x=document.getElementById('drawerClose');
+    function close(){drawer.classList.remove('open');burger.setAttribute('aria-expanded','false');}
+    if(burger&&drawer){
+      burger.addEventListener('click',function(){var o=drawer.classList.toggle('open');burger.setAttribute('aria-expanded',o?'true':'false');});
+      x.addEventListener('click',close);
+      drawer.addEventListener('click',function(e){if(e.target===drawer)close();});
+      drawer.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
+    }
+    var els=document.querySelectorAll('.reveal');
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(ents){ents.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+      els.forEach(function(el){io.observe(el);});
+    }else{els.forEach(function(el){el.classList.add('in');});}
+  })();
+</script>
+</body>
+</html>
